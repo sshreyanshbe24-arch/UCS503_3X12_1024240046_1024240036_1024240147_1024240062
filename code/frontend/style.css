@@ -1,0 +1,1884 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f9fc;
+  color: #1f2933;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 15px;
+}
+
+
+/* Background circles */
+
+.login-background-circle1,
+.login-background-circle2,
+.login-background-circle3 {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(50, 50, 50, 0.35);
+  pointer-events: none;
+  animation: floatCircle 8s infinite ease-in-out;
+}
+
+.login-background-circle1 {
+  width: 300px;
+  height: 300px;
+  top: -120px;
+  left: -120px;
+}
+
+.login-background-circle2 {
+  width: 400px;
+  height: 400px;
+  right: -150px;
+  top: 130px;
+  animation-delay: 2s;
+}
+
+.login-background-circle3 {
+  width: 250px;
+  height: 250px;
+  right: -80px;
+  bottom: -120px;
+  animation-delay: 4s;
+}
+
+@keyframes floatCircle {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(20px, -20px) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+
+/* Login card */
+
+.login-card {
+  width: 430px;
+  max-width: 95%;
+  background: #1f2933fff;
+  border: 1px solid #d5dce5;
+  border-radius: 20px;
+  padding: 38px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.login-card h1 {
+  text-align: center;
+  font-size: 38px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #52606d;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+
+/* Role buttons */
+
+.role-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.role-buttons button {
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #d5dce5;
+  background: #f1f4f8;
+  color: #465361;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.role-buttons button:hover {
+  border-color: #7b8794;
+  color: #1f2933;
+}
+
+.role-buttons button.active {
+  background: #1f2933;
+  color: #f7f9fc;
+  border-color: #1f2933;
+}
+
+
+/* Login heading */
+
+.login-card h2 {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+
+/* Login form */
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-card form label {
+  color: #34404d;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.login-card form input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #f1f4f8;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  color: #1f2933;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.login-card form input::placeholder {
+  color: #7b8794;
+}
+
+.login-card form input:focus {
+  border-color: #667382;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.06);
+}
+
+
+/* Login button */
+
+.login-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #1f2933;
+  color: #f7f9fc;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: #25313d;
+  transform: translateY(-1px);
+}
+
+.login-button:disabled {
+  opacity: 0.5;
+  transform: none;
+}
+
+
+/* Message */
+
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f1f4f8;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  color: #34404d;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+/* Forgot password */
+
+.forgot-button {
+  display: block;
+  margin: 15px auto 0;
+  background: none;
+  border: none;
+  color: #5d6a78;
+  font-size: 14px;
+}
+
+.forgot-button:hover {
+  color: #1f2933;
+  text-decoration: underline;
+}
+
+
+/* Signup section */
+
+.signup-section {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.signup-section p {
+  color: #667382;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.signup-button {
+  padding: 9px 18px;
+  background: transparent;
+  color: #1f2933;
+  border: 1px solid #c5ced8;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.signup-button:hover {
+  background: #1f2933;
+  color: #f7f9fc;
+  border-color: #1f2933;
+}
+
+
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+
+  padding: 45px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+/* Main profile card */
+
+.profile-card {
+  width: 700px;
+  max-width: 100%;
+
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 16px;
+
+  padding: 35px;
+
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.06);
+}
+
+
+/* Heading */
+
+.profile-card h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.profile-card > .subtitle {
+  color: #5d6a78;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+
+/* =========================================
+   PROFILE FORM
+========================================= */
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* Labels */
+
+.profile-card form label {
+  color: #34404d;
+
+  font-size: 14px;
+
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+
+
+/* Inputs */
+
+.profile-card form input {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  background: #f1f4f8;
+
+  color: #1f2933;
+
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+
+  font-size: 15px;
+
+  transition: 0.2s;
+}
+
+.profile-card form input::placeholder {
+  color: #7b8794;
+}
+
+.profile-card form input:focus {
+  border-color: #667382;
+
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+
+/* =========================================
+   BASIC INFORMATION
+========================================= */
+
+.profile-section {
+  background: #f1f4f8;
+
+  border: 1px solid #dce2e9;
+
+  border-radius: 10px;
+
+  padding: 18px;
+
+  margin-bottom: 18px;
+}
+
+.profile-section h2 {
+  font-size: 18px;
+
+  margin-bottom: 12px;
+
+  color: #1f2933;
+}
+
+.profile-section p {
+  color: #52606d;
+
+  font-size: 14px;
+
+  margin-top: 7px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   OPTIONAL INFORMATION TITLE
+========================================= */
+
+.optional-title {
+  margin-top: 20px;
+  margin-bottom: 4px;
+
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid #e1e6ec;
+
+  color: #1f2933;
+
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.profile-card .primary-button {
+  width: 100%;
+
+  padding: 13px;
+
+  margin-top: 18px;
+
+  background: #1f2933;
+
+  color: #f7f9fc;
+
+  border: none;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.profile-card .primary-button:hover {
+  background: #25313d;
+
+  transform: translateY(-1px);
+}
+
+.profile-card .primary-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================
+   PROFILE MESSAGE
+========================================= */
+
+.profile-card .message {
+  margin-top: 15px;
+
+  padding: 11px 13px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+
+  border-radius: 8px;
+
+  color: #34404d;
+
+  text-align: center;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   MOBILE PROFILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .profile-page {
+    padding: 20px 12px;
+  }
+
+  .profile-card {
+    padding: 23px;
+  }
+
+  .profile-card h1 {
+    font-size: 25px;
+  }
+
+  .profile-section {
+    padding: 15px;
+  }
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+  padding: 25px 30px;
+}
+
+
+/* Header */
+
+.dashboard-header {
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  padding: 20px 24px;
+  background: #1f2933fff;
+  border: 1px solid #d5dce5;
+  border-radius: 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-header h1 {
+  font-size: 26px;
+}
+
+.dashboard-header p {
+  margin-top: 6px;
+  color: #5d6a78;
+}
+
+
+/* Logout */
+
+.logout-button {
+  padding: 10px 18px;
+  background: transparent;
+  color: #1f2933;
+  border: 1px solid #c5ced8;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #1f2933;
+  color: #f7f9fc;
+}
+
+
+/* Main */
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   PROFILE SUMMARY
+========================================= */
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 22px;
+  margin-bottom: 25px;
+
+  background: #1f2933fff;
+  border: 1px solid #d5dce5;
+  border-radius: 14px;
+
+  position: relative;
+}
+
+
+/* Avatar */
+
+.profile-avatar {
+  width: 75px;
+  height: 75px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: #e4e9ef;
+  border: 1px solid #aeb9c6;
+
+  font-size: 30px;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Small avatar */
+
+.small-avatar {
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+}
+
+
+/* Profile information */
+
+.profile-summary-info {
+  flex: 1;
+}
+
+.profile-summary-info h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.profile-summary-info p {
+  color: #5d6a78;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+
+/* Edit button */
+
+.edit-button {
+  padding: 10px 16px;
+
+  background: #1f2933;
+  color: #f7f9fc;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.edit-button:hover {
+  background: #25313d;
+}
+
+
+/* =========================================
+   DASHBOARD OPTIONS
+========================================= */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.teacher-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+
+/* Option card */
+
+.dashboard-option {
+  min-height: 125px;
+
+  padding: 22px;
+
+  background: #1f2933fff;
+  color: #1f2933;
+
+  border: 1px solid #d5dce5;
+  border-radius: 13px;
+
+  text-align: left;
+
+  transition: 0.25s;
+}
+
+.dashboard-option:hover {
+  transform: translateY(-4px);
+  border-color: #667382;
+  background: #eef2f6;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-option:disabled {
+  opacity: 0.35;
+  transform: none;
+}
+
+.dashboard-option h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.dashboard-option p {
+  color: #667382;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   DASHBOARD MESSAGE
+========================================= */
+
+.dashboard-message {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+
+  background: #eef2f6;
+  border: 1px solid #c5ced8;
+  border-radius: 8px;
+
+  color: #34404d;
+}
+
+
+/* =========================================
+   FEATURE SECTION
+========================================= */
+
+.feature-section {
+  margin-top: 20px;
+}
+
+
+/* Section heading */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+}
+
+
+/* Back button */
+
+.back-button {
+  padding: 9px 16px;
+
+  background: transparent;
+  color: #1f2933;
+
+  border: 1px solid #c5ced8;
+  border-radius: 7px;
+
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #1f2933;
+  color: #f7f9fc;
+}
+
+
+/* =========================================
+   CARD LIST
+========================================= */
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+
+/* =========================================
+   FEATURE CARD
+========================================= */
+
+.feature-card {
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 13px;
+
+  padding: 22px;
+
+  transition: 0.2s;
+}
+
+.feature-card:hover {
+  border-color: #aeb9c6;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.feature-card h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #465361;
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.feature-card strong {
+  color: #25313d;
+}
+
+
+/* =========================================
+   SMALL BUTTON
+========================================= */
+
+.primary-small-button {
+  margin-top: 12px;
+
+  padding: 9px 14px;
+
+  background: #1f2933;
+  color: #f7f9fc;
+
+  border: none;
+  border-radius: 7px;
+
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.primary-small-button:hover {
+  background: #25313d;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   EMPTY MESSAGE
+========================================= */
+
+.empty-message {
+  padding: 35px 20px;
+
+  text-align: center;
+
+  background: #1f2933fff;
+
+  border: 1px dashed #d5dce5;
+  border-radius: 12px;
+
+  color: #667382;
+}
+
+
+/* =========================================
+   TEAM MEMBERS
+========================================= */
+
+.team-members {
+  margin-top: 15px;
+  padding-top: 15px;
+
+  border-top: 1px solid #e1e6ec;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-members strong {
+  width: 100%;
+  color: #25313d;
+  margin-bottom: 3px;
+}
+
+
+/* Member tag */
+
+.member-tag {
+  padding: 6px 10px;
+
+  background: #edf1f5;
+
+  border: 1px solid #d5dce5;
+  border-radius: 20px;
+
+  color: #34404d;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   CHAT
+========================================= */
+
+.chat-box {
+  margin-top: 18px;
+
+  padding: 18px;
+
+  background: #f4f6f9;
+
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+}
+
+.chat-box h4 {
+  margin-bottom: 12px;
+}
+
+
+/* Messages area */
+
+.chat-messages {
+  height: 320px;
+
+  overflow-y: auto;
+
+  padding: 15px;
+
+  background: #eef1f5;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 9px;
+
+  margin-bottom: 12px;
+}
+
+
+/* Individual message */
+
+.chat-message {
+  display: block;
+
+  width: fit-content;
+  max-width: 80%;
+
+  margin-bottom: 10px;
+
+  padding: 9px 12px;
+
+  background: #e9eef4;
+
+  border: 1px solid #d5dce5;
+
+  border-radius: 9px;
+
+  color: #25313d;
+
+  line-height: 1.4;
+}
+
+.chat-message strong {
+  color: #1f2933;
+  margin-right: 5px;
+}
+
+
+/* Chat form */
+
+.chat-form {
+  display: flex;
+  gap: 9px;
+}
+
+.chat-form input {
+  flex: 1;
+
+  padding: 11px 13px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+
+  color: #1f2933;
+}
+
+.chat-form input:focus {
+  border-color: #667382;
+}
+
+.chat-form button {
+  margin-top: 0;
+}
+
+
+/* =========================================
+   FEED
+========================================= */
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  margin-bottom: 12px;
+}
+
+.post-header h3 {
+  margin-bottom: 5px;
+}
+
+.post-header p {
+  color: #7b8794;
+  font-size: 13px;
+}
+
+
+/* Type badge */
+
+.type-badge {
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  border: 1px solid #aeb9c6;
+  border-radius: 20px;
+
+  color: #25313d;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   INLINE FORM
+========================================= */
+
+.inline-form {
+  margin-top: 18px;
+
+  padding: 18px;
+
+  background: #f4f6f9;
+
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+}
+
+.inline-form h4 {
+  margin-bottom: 15px;
+}
+
+.inline-form label,
+.post-form label,
+.invite-panel label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #465361;
+
+  font-size: 14px;
+}
+
+.inline-form input,
+.inline-form textarea,
+.inline-form select {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  margin-bottom: 13px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+
+  color: #1f2933;
+}
+
+.inline-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.inline-form input:focus,
+.inline-form textarea:focus {
+  border-color: #667382;
+}
+
+
+/* =========================================
+   FORM BUTTONS
+========================================= */
+
+.form-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.secondary-button {
+  margin-top: 12px;
+
+  padding: 9px 14px;
+
+  background: transparent;
+  color: #1f2933;
+
+  border: 1px solid #c5ced8;
+  border-radius: 7px;
+
+  transition: 0.2s;
+}
+
+.secondary-button:hover {
+  background: #1f2933;
+  color: #f7f9fc;
+}
+
+
+/* =========================================
+   INVITE PANEL
+========================================= */
+
+.invite-panel {
+  padding: 22px;
+
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 13px;
+}
+
+.invite-panel select {
+  width: 100%;
+
+  padding: 12px;
+
+  margin-bottom: 17px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+
+  color: #1f2933;
+}
+
+.invite-panel select:focus {
+  border-color: #667382;
+}
+
+
+/* =========================================
+   MEMBER LIST
+========================================= */
+
+.member-list {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+
+  margin-top: 22px;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+
+  transition: 0.2s;
+}
+
+.member-card:hover {
+  border-color: #aeb9c6;
+}
+
+.member-card h4 {
+  margin-bottom: 4px;
+}
+
+.member-card p {
+  color: #667382;
+
+  font-size: 13px;
+
+  margin-top: 3px;
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.notification-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.notification-card {
+  padding: 18px;
+
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 11px;
+
+  transition: 0.2s;
+}
+
+.notification-card.unread {
+  background: #eef2f6;
+  border-color: #7b8794;
+}
+
+.notification-card p {
+  color: #25313d;
+  line-height: 1.5;
+}
+
+.notification-card small {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #7b8794;
+}
+
+
+/* Notification buttons */
+
+.notification-actions {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 13px;
+
+  flex-wrap: wrap;
+}
+
+.accept-button,
+.reject-button {
+  padding: 8px 13px;
+
+  border-radius: 7px;
+
+  font-weight: 500;
+
+  transition: 0.2s;
+}
+
+.accept-button {
+  background: #1f2933;
+  color: #f7f9fc;
+  border: 1px solid #1f2933;
+}
+
+.accept-button:hover {
+  background: #25313d;
+}
+
+.reject-button {
+  background: transparent;
+  color: #1f2933;
+  border: 1px solid #c5ced8;
+}
+
+.reject-button:hover {
+  background: #1f2933;
+  color: #f7f9fc;
+}
+
+
+/* =========================================
+   POST FORM
+========================================= */
+
+.post-form {
+  padding: 25px;
+
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 13px;
+}
+
+.post-form input,
+.post-form textarea,
+.post-form select {
+  width: 100%;
+
+  padding: 12px;
+
+  margin-bottom: 16px;
+
+  background: #f1f4f8;
+
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+
+  color: #1f2933;
+}
+
+.post-form textarea {
+  min-height: 140px;
+
+  resize: vertical;
+}
+
+.post-form input:focus,
+.post-form textarea:focus,
+.post-form select:focus {
+  border-color: #667382;
+}
+
+.post-form .primary-button {
+  padding: 11px 18px;
+
+  background: #1f2933;
+  color: #f7f9fc;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: bold;
+}
+
+.post-form .primary-button:hover {
+  background: #25313d;
+}
+
+
+/* =========================================
+   COMING SOON
+========================================= */
+
+.coming-soon-section {
+  margin-top: 20px;
+}
+
+.coming-soon-box {
+  padding: 60px 25px;
+
+  background: #1f2933fff;
+
+  border: 1px solid #d5dce5;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.coming-soon-box h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.coming-soon-box p {
+  color: #667382;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
+  max-width: 1200px;
+
+  margin: 50px auto 10px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e4e9ef;
+
+  text-align: center;
+
+  color: #7b8794;
+}
+
+.dashboard-footer p:first-child {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.dashboard-footer p:last-child {
+  color: #5d6a78;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef1f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5dce5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aeb9c6;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .teacher-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .member-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .dashboard-page {
+    padding: 15px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-header h1 {
+    font-size: 21px;
+  }
+
+  .logout-button {
+    width: 100%;
+  }
+
+  .profile-summary {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .edit-button {
+    width: 100%;
+  }
+
+  .dashboard-grid,
+  .teacher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .back-button {
+    width: 100%;
+  }
+
+  .post-header {
+    flex-direction: column;
+  }
+
+  .chat-form {
+    flex-direction: column;
+  }
+
+  .chat-form button {
+    width: 100%;
+  }
+
+  .login-card {
+    padding: 25px;
+  }
+
+  .login-card h1 {
+    font-size: 30px;
+  }
+
+  .login-page {
+    padding: 20px 10px;
+  }
+}
+
+/* =========================================
+   LIGHT THEME ACCENTS
+   ========================================= */
+
+.role-buttons button.active,
+.login-button,
+.profile-card .primary-button,
+.edit-button,
+.primary-small-button,
+.accept-button {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.role-buttons button.active:hover,
+.login-button:hover,
+.profile-card .primary-button:hover,
+.edit-button:hover,
+.primary-small-button:hover,
+.accept-button:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.login-card form input:focus,
+.profile-card form input:focus,
+.chat-form input:focus,
+.inline-form input:focus,
+.inline-form textarea:focus,
+.invite-panel select:focus,
+.post-form input:focus,
+.post-form textarea:focus,
+.post-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.signup-button:hover,
+.logout-button:hover,
+.back-button:hover,
+.secondary-button:hover,
+.reject-button:hover {
+  color: #1d4ed8;
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.type-badge {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef1f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5ced8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa7b5;
+}
+
+
+/* =========================================
+   SOFT COLOR THEME
+   Balanced white + light blue + light green
+   No pink / purple
+========================================= */
+
+/* Page backgrounds */
+body {
+  background: #f5f8f7;
+  color: #1f2933;
+}
+
+.login-page,
+.profile-page,
+.dashboard-page {
+  background:
+    linear-gradient(135deg, #f8fbfa 0%, #eef7f5 48%, #eef5fb 100%);
+}
+
+/* Decorative login circles */
+.login-background-circle1 {
+  background: rgba(191, 219, 254, 0.38);
+}
+
+.login-background-circle2 {
+  background: rgba(187, 247, 208, 0.38);
+}
+
+.login-background-circle3 {
+  background: rgba(219, 234, 254, 0.42);
+}
+
+/* Main cards remain mostly white */
+.login-card,
+.profile-card,
+.dashboard-header,
+.profile-summary,
+.feature-card,
+.invite-panel,
+.notification-card,
+.post-form,
+.coming-soon-box {
+  background: #ffffff;
+  border-color: #d8e2e0;
+  box-shadow: 0 8px 28px rgba(31, 41, 51, 0.07);
+}
+
+/* Alternate soft-color sections */
+.profile-section,
+.member-card,
+.inline-form {
+  background: #effaf5;
+  border-color: #cde9dc;
+}
+
+.dashboard-option:nth-child(3n + 1) {
+  background: #ffffff;
+}
+
+.dashboard-option:nth-child(3n + 2) {
+  background: #f0f7ff;
+  border-color: #cfe2f7;
+}
+
+.dashboard-option:nth-child(3n) {
+  background: #effaf5;
+  border-color: #cce8da;
+}
+
+.dashboard-option:hover {
+  background: #e8f3ff;
+  border-color: #a9c8e8;
+}
+
+/* Profile summary gets a subtle blue tint */
+.profile-summary {
+  background: #f0f7ff;
+  border-color: #cfe2f7;
+}
+
+/* Avatars */
+.profile-avatar {
+  background: #e8f7f0;
+  border-color: #b9dfcc;
+}
+
+/* Inputs */
+.login-card form input,
+.profile-card form input,
+.inline-form input,
+.inline-form textarea,
+.inline-form select,
+.invite-panel select,
+.post-form input,
+.post-form textarea,
+.post-form select,
+.chat-form input {
+  background: #fbfdfc;
+  color: #1f2933;
+  border-color: #d3dfdc;
+}
+
+.login-card form input:focus,
+.profile-card form input:focus,
+.inline-form input:focus,
+.inline-form textarea:focus,
+.post-form input:focus,
+.post-form textarea:focus,
+.post-form select:focus,
+.invite-panel select:focus,
+.chat-form input:focus {
+  border-color: #76a9d8;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.22);
+}
+
+/* Chat uses soft blue */
+.chat-box {
+  background: #f0f7ff;
+  border-color: #cfe2f7;
+}
+
+.chat-messages {
+  background: #f8fbff;
+  border-color: #d7e6f5;
+}
+
+.chat-message {
+  background: #eaf4ff;
+  border-color: #cfe2f7;
+  color: #34404d;
+}
+
+/* Feed / post badges */
+.type-badge {
+  background: #eefaf5;
+  border-color: #bfe0cf;
+  color: #315b47;
+}
+
+/* Notifications: green for positive/unread state */
+.notification-card.unread {
+  background: #effaf5;
+  border-color: #bfe0cf;
+}
+
+/* Team tags */
+.member-tag {
+  background: #edf7ff;
+  border-color: #c8def1;
+  color: #34516a;
+}
+
+/* Buttons */
+.login-button,
+.profile-card .primary-button,
+.primary-small-button,
+.edit-button,
+.accept-button,
+.post-form .primary-button {
+  background: #dff3e8;
+  color: #21553a;
+  border: 1px solid #b9dfca;
+}
+
+.login-button:hover,
+.profile-card .primary-button:hover,
+.primary-small-button:hover,
+.edit-button:hover,
+.accept-button:hover,
+.post-form .primary-button:hover {
+  background: #ccebd9;
+}
+
+/* Blue secondary actions */
+.signup-button,
+.logout-button,
+.back-button,
+.secondary-button,
+.reject-button {
+  color: #285b86;
+  border-color: #bcd5eb;
+  background: #eef6fd;
+}
+
+.signup-button:hover,
+.logout-button:hover,
+.back-button:hover,
+.secondary-button:hover,
+.reject-button:hover {
+  background: #dceefe;
+  color: #214c70;
+}
+
+/* Headings / text */
+.subtitle,
+.profile-card > .subtitle,
+.dashboard-header p,
+.profile-summary-info p {
+  color: #5f7180;
+}
+
+.profile-section h2,
+.optional-title {
+  color: #285b86;
+}
+
+.dashboard-message {
+  background: #eefaf5;
+  border-color: #c6e4d4;
+  color: #315b47;
+}
+
+.empty-message {
+  background: #f0f7ff;
+  border-color: #bfd8ee;
+  color: #587086;
+}
+
+/* Coming-soon area gets a gentle green/blue blend */
+.coming-soon-box {
+  background: linear-gradient(135deg, #ffffff 0%, #effaf5 100%);
+}
+
+/* Footer */
+.dashboard-footer {
+  border-top-color: #d5e2df;
+  color: #70808c;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-track {
+  background: #f1f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9cbc5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8fb2a5;
+}
