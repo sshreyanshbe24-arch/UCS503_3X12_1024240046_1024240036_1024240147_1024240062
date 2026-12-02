@@ -1,0 +1,1 @@
+This week, I continued working on the JavaScript functionality of the application. I focused on understanding how information is displayed and updated on different screens. I contributed to improving the handling of user interactions. I also reviewed the existing functionality to identify areas that needed attention. This helped make the frontend operations more organised.
