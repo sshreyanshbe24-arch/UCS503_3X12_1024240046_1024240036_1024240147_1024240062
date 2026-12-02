@@ -1,0 +1,1 @@
+This week, I contributed to preparing the project documentation. I worked on organising the information required for the final report. I helped review the project details and the functionalities implemented by the team. I also contributed to presenting the project information in a clear and structured manner. This helped improve the quality of the project documentation.
